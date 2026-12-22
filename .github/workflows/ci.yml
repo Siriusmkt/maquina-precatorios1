@@ -41,7 +41,8 @@ jobs:
       - name: Auditoria de dependencias
         run: |
           uv export --format requirements-txt --no-hashes --no-dev > /tmp/req.txt
-          uvx pip-audit -r /tmp/req.txt
+          # pillow (via reportlab): sem versao corrigida, e ImageMath nao e usado. Remova quando sair a correcao.
+          uvx pip-audit -r /tmp/req.txt --ignore-vuln CVE-2026-137940
 
   frontend:
     runs-on: ubuntu-24.04
