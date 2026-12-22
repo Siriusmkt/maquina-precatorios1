@@ -36,12 +36,13 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy app
+      - run: uv run mypy app worker
       - run: uv run pytest
       - name: Auditoria de dependencias
         run: |
           uv export --format requirements-txt --no-hashes --no-dev > /tmp/req.txt
-          uvx pip-audit -r /tmp/req.txt
+          # pillow (via reportlab): sem versao corrigida, e ImageMath nao e usado. Remova quando sair a correcao.
+          uvx pip-audit -r /tmp/req.txt --ignore-vuln CVE-2026-137940
 
   frontend:
     runs-on: ubuntu-24.04
