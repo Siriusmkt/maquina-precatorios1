@@ -46,13 +46,15 @@ O princípio é ter camadas independentes. Se uma falhar (um bug na API, por exe
 
 ## Sobre "clonagem impossível"
 
+O código deste repositório é aberto e pode ser copiado nos termos da AGPL-3.0. O que esta seção protege são os **dados** e o acesso de uma instalação em produção, não o código.
+
 Sendo direto: tudo o que aparece numa tela pode ser fotografado e redesenhado. Isso vale para qualquer produto, e nenhuma técnica de frontend muda isso. Por isso a proteção foi desenhada para que **uma cópia não sirva para nada**:
 
 1. **Nenhuma regra de negócio no navegador.** Score, preço justo, alçada e funil rodam no servidor. Os sliders do simulador chamam a API; a fórmula nunca vai para o JavaScript.
 2. **O código das telas internas só é entregue a quem tem sessão.** O nginx consulta a API (`auth_request`) antes de servir `/app-assets/`. Quem não tem conta não baixa nem o código do painel. Uma trava no build falha se algum código de `src/app` cair num arquivo público.
 3. **Minificação agressiva, sem source maps.** O código entregue é difícil de ler. Não usamos ofuscação pesada: ela derruba o desempenho das animações e não impede quem tem conta. Além disso, a ferramenta disponível trazia mais risco do que proteção.
 4. **Os dados são o ativo.** Os dados ficam atrás de RLS, cotas, orçamento diário e auditoria. A API recusa outras origens (CSRF por Origin), e os cookies `__Host-` não funcionam em outro domínio.
-5. **Proteção jurídica.** O código é proprietário (`LICENSE`), e o contrato de uso proíbe engenharia reversa e raspagem.
+5. **Licença.** O código é aberto sob a AGPL-3.0 (`LICENSE`): quem oferecer uma versão modificada pela rede precisa disponibilizar o código dela aos usuários.
 
 ## Próximos passos recomendados
 
